@@ -244,12 +244,15 @@ button{touch-action:manipulation}
             <li>名前を入れて遊べます</li>
             <li>対戦の記録（名前ごとの勝ち負け・いちばん速いドン・最近の5試合）が残ります</li>
           </ul>
+          <p data-web-only>Androidなら、8種目のアプリ版が無料です（タイトル画面に広告が出ます）。</p>
+          <a class="note-link" id="playLink" data-web-only href="https://play.google.com/store/apps/details?id=jp.touchundokai.app&amp;hl=ja&amp;referrer=utm_source%3Dwebtrial%26utm_medium%3Dtitle" target="_blank" rel="noopener">Androidアプリを入れる（Google Play・無料）</a>
+          <p data-web-only>iPhoneは、ブラウザで遊ぶ完全版があります。</p>
           <a class="note-link" id="noteLink" href="https://note.com/chodo_lab/n/n5d3ebb4cd708" target="_blank" rel="noopener">スマホの完全版を見る（note・有料）</a>
           <p data-web-only>パソコンでは、2人で同じキーボードのFキー・Jキーを使って遊べます。</p>
           <a class="note-link" id="dlsiteLink" data-web-only href="https://www.dlsite.com/ai/work/=/product_id/RJ01775495.html" target="_blank" rel="noopener">パソコンの完全版を見る（DLsite）</a>
           <p>体験版は、遊んだ内容をどこにも送信しません。このブラウザに覚えるのは、音のオン・オフだけです。</p>
         </section>
-        <p class="credit">作った人：<a href="https://note.com/chodo_lab" target="_blank" rel="noopener">余白の実験室</a>　v1.0.4</p>
+        <p class="credit">作った人：<a href="https://note.com/chodo_lab" target="_blank" rel="noopener">余白の実験室</a>　v1.0.5</p>
       </div>
     </div>
   </section>
@@ -775,6 +778,14 @@ $('#start').addEventListener('click',()=>{
   ensureAudio();startMatch();
 });
 })();
+// Androidの人には、試合後の案内を無料のアプリ版にする
+if(/Android/i.test(navigator.userAgent)){
+  document.querySelectorAll('a.end-note').forEach(a=>{
+    a.href='https://play.google.com/store/apps/details?id=jp.touchundokai.app&hl=ja&referrer=utm_source%3Dwebtrial%26utm_medium%3Dend';
+    a.querySelector('span').textContent='8種目のアプリを入れる（Google Play・無料）';
+    a.querySelector('small').textContent='体験版は3種目／アプリは8種目・ハンデつき';
+  });
+}
 </script>
 </body>
 </html>
